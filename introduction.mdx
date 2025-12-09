@@ -1,0 +1,120 @@
+---
+title: Welcome to Helply
+description: Discover Helply, an AI-powered support solution that scales high-quality customer service by learning from past tickets for faster, more accurate responses across all languages, available 24/7.
+---
+
+## Overview
+
+Helply empowers service leaders to scale high-quality support using AI that learns directly from your past tickets. You gain faster resolution times, higher accuracy, and 24/7 availability across all languages without hiring more agents. Helply analyzes historical conversations to deliver context-aware responses, reducing ticket volume and improving customer satisfaction.
+
+## Key Benefits
+
+Helply transforms your support operations with these core advantages:
+
+<Columns cols={3}>
+  <Card title="Scale Effortlessly" icon="users" href="/docs/scaling">
+    Handle 10x more tickets without proportional headcount growth. Helply automates routine queries while escalating complex ones.
+  </Card>
+  <Card title="Multilingual Mastery" icon="globe" href="/docs/languages">
+    Support customers in 50+ languages instantly. No translation teams needed—Helply learns nuances from your tickets.
+  </Card>
+  <Card title="Learn from History" icon="brain" href="/docs/ai-learning">
+    Improve over time as Helply trains on your resolved tickets, boosting accuracy from 70% to 95%+.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Service leaders using Helply report 40% faster resolutions and 30% lower costs.
+</Callout>
+
+## Core Features
+
+Helply offers powerful capabilities tailored for modern support teams:
+
+<Tabs>
+  <Tab title="AI Ticket Resolution" icon="zap">
+    Helply resolves tickets autonomously by matching patterns from your history. Configure escalation rules for human handover.
+  </Tab>
+  <Tab title="Real-Time Learning" icon="trending-up">
+    Every resolved ticket refines Helply's model. You see continuous improvement without manual training.
+  </Tab>
+  <Tab title="Integrations" icon="plug">
+    Connect seamlessly to Zendesk, Intercom, or Slack. Use our REST API for custom workflows.
+  </Tab>
+</Tabs>
+
+```mermaid
+graph LR
+    A[New Ticket] --> B[Helply AI Analyzes]
+    B --> C{History Match?}
+    C -->|Yes| D[Auto-Resolve]
+    C -->|No| E[Escalate to Agent]
+    D --> F[Learn & Improve]
+    E --> F
+```
+
+## Get Started in Minutes
+
+Follow these steps to deploy Helply and start scaling your support:
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at [helply.ai](https://helply.ai) and verify your email.
+  </Step>
+  <Step title="Connect Data Source" icon="database">
+    Link your support tool like Zendesk. Helply imports past tickets for initial training.
+  </Step>
+  <Step title="Configure Agent" icon="settings">
+    Set your tone, escalation rules, and languages via the dashboard.
+  </Step>
+  <Step title="Integrate & Test" icon="play">
+    Add Helply to your workflow and test with sample tickets.
+  </Step>
+</Steps>
+
+### Quick API Integration
+
+Embed Helply in your app with a simple API call:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.helply.ai/v1/resolve', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      ticket: 'Customer reports login issue after password reset.',
+      context: 'Past tickets show MFA conflict.'
+    })
+  });
+  const result = await response.json();
+  console.log(result.resolution);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': f'Bearer {YOUR_API_KEY}',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'ticket': 'Customer reports login issue after password reset.',
+      'context': 'Past tickets show MFA conflict.'
+  }
+  response = requests.post('https://api.helply.ai/v1/resolve', json=data, headers=headers)
+  print(response.json()['resolution'])
+  ```
+</CodeGroup>
+
+<Expandable title="Frequently Asked Questions" default-open="false">
+  ### Does Helply replace human agents?
+  No, it augments them by handling routine tickets, freeing agents for high-value work.
+
+  ### How secure is my data?
+  All tickets are encrypted at rest and in transit. Helply complies with GDPR and SOC 2.
+
+  ### What if accuracy is low initially?
+  Helply starts with 70-80% accuracy and improves rapidly as it learns from your tickets.
+</Expandable>

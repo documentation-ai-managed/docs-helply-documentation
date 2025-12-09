@@ -1,0 +1,120 @@
+---
+title: Get Started with Helply
+description: Follow this guide to quickly set up your Helply account and deploy your first AI agent for support automation.
+---
+
+## Quickstart Overview
+
+Helply empowers you to scale support with AI agents that learn from your past tickets. This guide walks you through account creation, dashboard exploration, data connection, and launching your first agent. In under 10 minutes, you'll automate responses across languages 24/7.
+
+<Callout kind="tip">
+Ensure you have admin access to your support platform (Zendesk, Intercom, or Help Scout) before starting.
+</Callout>
+
+## Follow These Steps
+
+<Steps>
+  <Step title="Create Your Helply Account" icon="user-plus">
+
+  Visit [helply.ai](https://helply.ai) and click **Sign Up**. Enter your email, company name, and create a secure password.
+
+  Verify your email and log in. You'll land on the welcome screen.
+
+  </Step>
+
+  <Step title="Tour the Dashboard" icon="layout">
+
+  The dashboard shows key metrics: agent performance, ticket resolution rates, and multilingual coverage.
+
+  Key sections:
+  - **Agents**: Manage your AI agents
+  - **Data Sources**: Connected ticket platforms
+  - **Analytics**: Insights and reports
+  - **Settings**: API keys and preferences
+
+  Click around to familiarize yourself.
+
+  </Step>
+
+  <Step title="Connect Your Support Data" icon="link">
+
+  Navigate to **Data Sources** > **Add Source**.
+
+  <Tabs>
+    <Tab title="Zendesk" icon="settings">
+
+    Enter your Zendesk subdomain and generate an API token.
+
+    ```bash
+    curl -X POST https://your-subdomain.zendesk.com/api/v2/tickets.json \
+      -H "Authorization: Basic {YOUR_EMAIL}/token:{API_TOKEN}"
+    ```
+
+    Authorize Helply to access tickets.
+
+    </Tab>
+
+    <Tab title="Intercom" icon="message-circle">
+
+    Provide your Intercom App ID and API key.
+
+    <CodeGroup tabs="JavaScript,cURL">
+      ```javascript
+      const response = await fetch('https://api.intercom.io/conversations', {
+        headers: {
+          'Authorization': 'Bearer {YOUR_API_KEY}',
+          'Accept': 'application/json'
+        }
+      });
+      ```
+      ```bash
+      curl -X GET https://api.intercom.io/conversations \
+        -H "Authorization: Bearer {YOUR_API_KEY}"
+      ```
+    </CodeGroup>
+
+    </Tab>
+  </Tabs>
+
+  Helply imports historical tickets to train your agent.
+
+  </Step>
+
+  <Step title="Launch Your First AI Agent" icon="rocket">
+
+  Go to **Agents** > **Create New Agent**.
+
+  Name it "SupportBot", select languages (e.g., English, Spanish), and choose **Quick Train** mode.
+
+  Click **Deploy**. Your agent is live!
+
+  Test it by submitting a sample ticket in your support tool.
+
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Customize Agent" icon="sliders" href="/docs/customize">
+    Fine-tune responses and add custom knowledge bases.
+  </Card>
+
+  <Card title="Monitor Performance" icon="bar-chart-3" href="/docs/analytics">
+    Track resolution times and accuracy metrics.
+  </Card>
+
+  <Card title="Scale Multi-Language" icon="globe" href="/docs/multilingual">
+    Expand to more languages seamlessly.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Data sync fails**: Check API permissions and subdomain spelling.
+- **Agent slow to respond**: Allow 5-10 minutes for initial training.
+- **Need help?** Contact support@helply.ai.
+
+</Expandable>
+
+Your Helply agent now handles routine tickets, freeing your team for complex issues. Monitor the dashboard for improvements over time.

@@ -1,0 +1,136 @@
+---
+title: Helply Changelog
+description: Track the latest updates, improvements, and new features released in Helply to keep your support solutions current.
+---
+
+## Stay Up to Date
+
+Helply releases updates regularly to enhance your AI-powered support solutions. You receive automatic improvements for speed, accuracy, and multilingual capabilities. Review changes below to migrate smoothly and leverage new features.
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="/docs/releases/latest">
+    Discover v2.0.0 highlights and upgrade instructions.
+  </Card>
+  <Card title="Migration Guide" icon="settings" href="/docs/migration">
+    Step-by-step instructions for deprecated features.
+  </Card>
+  <Card title="Feature Requests" icon="message-circle" href="https://feedback.helply.ai" target="_blank">
+    Suggest and vote on upcoming enhancements.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Bookmark this page and subscribe to our RSS feed for instant notifications on new releases.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-11-05" description="v2.0.0" tags={["feature", "breaking"]}>
+  ## New Features
+
+  - Introduced Helply Pro AI models with 95% accuracy across 50+ languages
+  - Added real-time ticket collaboration for teams
+
+  ## Breaking Changes
+
+  <Callout kind="danger">
+    The legacy `{v1TicketEndpoint}` is deprecated. Migrate to `{v2UnifiedAPI}` immediately.
+  </Callout>
+
+  ## Migration Steps
+
+  <Steps>
+    <Step title="Update SDK" icon="download">
+      <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      npm install @helply/sdk@latest
+      ```
+      ```python
+      pip install helply-sdk==2.0.0
+      ```
+      </CodeGroup>
+    </Step>
+    <Step title="Replace Endpoint" icon="code">
+      Update your code from `{/v1/tickets}` to `{/v2/tickets}`.
+    </Step>
+    <Step title="Test Integration" icon="check-circle">
+      Run `helply.testConnection({ apiKey: process.env.HELP_API_KEY })`.
+    </Step>
+  </Steps>
+</Update>
+
+<Update label="2024-10-15" description="v1.5.0" tags={["feature", "improvement"]}>
+  ## New Features
+
+  - Dashboard analytics with response time trends (`<100ms` average)
+  - Auto-translate tickets in real-time for global teams
+
+  ## Improvements
+
+  - Reduced API latency by 40% using optimized caching
+  - Enhanced ticket categorization accuracy to 92%
+
+  ```javascript
+  const analytics = await helply.getAnalytics({
+    period: '30d',
+    metrics: ['response_time', 'accuracy']
+  });
+  console.log(analytics.averageResponseTime); // <100ms
+  ```
+</Update>
+
+<Update label="2024-09-20" description="v1.4.0" tags={["bugfix", "security"]}>
+  ## Bug Fixes
+
+  - Fixed intermittent failures in high-volume ticket processing
+  - Resolved OAuth token refresh issues during long sessions
+
+  ## Security Updates
+
+  - Patched potential XSS vulnerabilities in custom ticket fields
+  - Enforced stricter rate limiting (`>1000` req/min per IP)
+
+  <Tabs>
+    <Tab title="Before Fix" icon="x-circle">
+      ```javascript
+      // Vulnerable: direct field injection
+      const ticket = await helply.createTicket({ content: userInput });
+      ```
+    </Tab>
+    <Tab title="After Fix" icon="shield">
+      ```javascript
+      // Secure: sanitized input
+      const ticket = await helply.createTicket({
+        content: helply.sanitize(userInput)
+      });
+      ```
+    </Tab>
+  </Tabs>
+</Update>
+
+## Migration Resources
+
+<ExpandableGroup>
+  <Expandable title="Deprecated APIs" default-open="true">
+    Review all endpoints scheduled for removal in v2.1.0:
+
+    | Endpoint          | Replacement       | Removal Date |
+    |-------------------|-------------------|--------------|
+    | `{POST /v1/tickets}` | `{POST /v2/tickets}` | 2024-12-01  |
+    | `{GET /v1/stats}`   | `{GET /v2/analytics}` | 2024-12-15 |
+
+    Migrate now to avoid disruptions.
+  </Expandable>
+  <Expandable title="Full Release History">
+    Access complete notes from v1.0.0 to present via our API:
+
+    ```bash
+    curl "https://api.helply.ai/v2/releases?limit=50" \
+      -H "Authorization: Bearer $HELP_API_KEY"
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+## Next Steps
+
+Review the updates above and test them in your staging environment. Use the Helply SDK to integrate new features seamlessly. Contact support if you encounter migration issues.

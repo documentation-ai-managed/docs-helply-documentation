@@ -1,0 +1,168 @@
+---
+title: Integrating Helply with Your Tools
+description: Explore how to connect Helply with popular support platforms and third-party services to enhance your workflow.
+---
+
+## Overview
+
+Helply integrates seamlessly with your existing support tools, enabling your AI agent to access ticket data and automate responses. You connect platforms like Zendesk or Intercom directly through the dashboard, or use the API for custom setups. These integrations improve resolution times by leveraging historical data across languages.
+
+<Columns cols={3}>
+  <Card title="Zendesk" icon="plug" href="/docs/integrations/zendesk">
+    Sync tickets and automate responses in Zendesk.
+  </Card>
+  <Card title="Intercom" icon="message-circle" href="/docs/integrations/intercom">
+    Pull conversations and enrich AI knowledge.
+  </Card>
+  <Card title="Slack" icon="hash" href="/docs/integrations/slack">
+    Notify teams and post AI-generated replies.
+  </Card>
+</Columns>
+
+## Supported Integrations
+
+Helply supports native connections to leading ticketing systems. Use the dashboard to authorize access with OAuth. Once connected, Helply learns from your tickets to handle new queries.
+
+| Platform   | Type          | Key Features                     |
+|------------|---------------|----------------------------------|
+| Zendesk    | Ticketing     | Ticket sync, auto-responses      |
+| Intercom   | Messaging     | Conversation import, tagging     |
+| Freshdesk  | Ticketing     | Bulk import, custom fields       |
+| Slack      | Notifications | Real-time alerts, threaded replies |
+
+<Callout kind="tip">
+  Start with Zendesk or Intercom for quickest setup. Test in sandbox mode first.
+</Callout>
+
+## API Setup for Custom Connections
+
+Build custom integrations using Helply's REST API. Generate an API key from your account settings, then authenticate requests.
+
+<Steps>
+  <Step title="Generate API Key" icon="key">
+    Navigate to Account > API Keys and create a new key.
+  </Step>
+  <Step title="Configure Webhook" icon="zap">
+    Set webhook URL to `https://api.helply.ai/v1/webhooks/inbound`.
+  </Step>
+  <Step title="Test Connection" icon="play">
+    Send a test payload to verify integration.
+  </Step>
+</Steps>
+
+<ParamField path="integration_id" param-type="string" required="true">
+  Unique ID for the integration (e.g., "zendesk-prod").
+</ParamField>
+
+<ParamField header="X-API-Key" param-type="string" required="true">
+  Your Helply API key.
+</ParamField>
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.helply.ai/v1/integrations \
+    -H "Content-Type: application/json" \
+    -H "X-API-Key: hpk_abc123def456" \
+    -d '{
+      "provider": "custom",
+      "webhook_url": "https://yourapp.com/helply"
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.helply.ai/v1/integrations', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-API-Key': 'hpk_abc123def456'
+    },
+    body: JSON.stringify({
+      provider: 'custom',
+      webhook_url: 'https://yourapp.com/helply'
+    })
+  });
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "success": true,
+    "integration_id": "int_789ghi012jkl",
+    "status": "active"
+  }
+  ```
+</Response>
+
+## Data Import and Export
+
+Import historical tickets to train your AI agent faster. Export analytics for compliance.
+
+<Tabs>
+  <Tab title="Import Tickets" icon="download">
+    <CodeGroup tabs="CSV,JSON">
+      ```csv
+      ticket_id,subject,body,language,status
+      12345,Login issue,"User cannot access account.",en,open
+      67890,Payment failed,"Card declined on checkout.",es,resolved
+      ```
+      ```json
+      [
+        {
+          "ticket_id": "12345",
+          "subject": "Login issue",
+          "body": "User cannot access account.",
+          "language": "en",
+          "status": "open"
+        }
+      ]
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Export Analytics" icon="upload">
+    Use the export endpoint:
+
+    ```bash
+    curl -X GET "https://api.helply.ai/v1/export/analytics?from=2024-01-01" \
+      -H "X-API-Key: hpk_abc123def456" \
+      --output hel ply-analytics.json
+    ```
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+Follow these guidelines for optimal performance.
+
+<ExpandableGroup>
+  <Expandable title="Handle Rate Limits" default-open="true">
+    Helply enforces `{100}` requests per minute. Implement exponential backoff:
+
+    ```javascript
+    async function retryRequest(url, maxRetries = 3) {
+      for (let i = 0; i < maxRetries; i++) {
+        try {
+          return await fetch(url);
+        } catch (error) {
+          if (i === maxRetries - 1) throw error;
+          await new Promise(resolve => setTimeout(resolve, 2 ** i * 1000));
+        }
+      }
+    }
+    ```
+  </Expandable>
+  <Expandable title="Secure Data Sync">
+    Encrypt payloads and use HTTPS only. Rotate API keys quarterly.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="alert">
+  Never expose your `{API_KEY}` in client-side code or public repos.
+</Callout>
+
+```mermaid
+sequenceDiagram
+  YourApp->>Helply: POST /integrations
+  Helply->>YourApp: integration_id
+  Zendesk->>Helply: Ticket Webhook
+  Helply->>Zendesk: AI Response
+```

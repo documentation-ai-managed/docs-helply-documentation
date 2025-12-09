@@ -1,0 +1,136 @@
+---
+title: Core Concepts of Helply
+description: Learn the foundational principles of how Helply's AI works to improve support efficiency and accuracy.
+---
+
+## Overview
+
+Helply revolutionizes customer support with AI agents that learn from your historical tickets. You gain faster resolutions, multilingual coverage, and 24/7 scalability without hiring more staff. These core concepts explain the foundational principles behind Helply's power.
+
+<Columns cols={3}>
+  <Card title="AI Learning" icon="brain" href="#">
+    Analyzes past tickets to predict and automate responses.
+  </Card>
+  <Card title="Multilingual" icon="globe" href="#">
+    Handles queries in 50+ languages seamlessly.
+  </Card>
+  <Card title="24/7 Scaling" icon="clock" href="#">
+    Processes unlimited volume without downtime.
+  </Card>
+</Columns>
+
+## How Helply Learns from Historical Tickets
+
+Helply's AI continuously improves by ingesting your support data. You upload ticket histories, and the system extracts patterns for smarter automation.
+
+<Steps>
+  <Step title="Upload Tickets" icon="upload">
+    Import CSV or JSON files from your support tool.
+
+    <CodeGroup tabs="JSON,CSV">
+      ```json
+      {
+        "ticket_id": "TICKET123",
+        "customer": "acme@example.com",
+        "issue": "Login failed due to password reset",
+        "resolution": "Sent reset link and verified MFA"
+      }
+      ```
+      ```csv
+      ticket_id,customer,issue,resolution
+      TICKET123,acme@example.com,Login failed,Reset link sent
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Train Model" icon="cpu">
+    Helply processes data to identify common issues and solutions.
+  </Step>
+  <Step title="Deploy Agent" icon="rocket">
+    Your AI agent starts resolving new tickets automatically.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Upload Tickets] --> B[Extract Patterns]
+    B --> C[Train AI Model]
+    C --> D[Deploy Agent]
+    D --> E[Resolve New Tickets]
+```
+
+## Key Components
+
+Helply builds on core building blocks that you configure for your needs.
+
+### Agents
+
+Agents are autonomous AI workers. You create them to handle specific channels like email or chat.
+
+<ParamField path="agent_id" param-type="string" required="true">
+  Unique identifier for your agent.
+</ParamField>
+
+<ParamField body="name" param-type="string" required="true">
+  Human-readable name, e.g., "Email Support Bot".
+</ParamField>
+
+### Knowledge Base
+
+Your knowledge base powers agent intelligence. Upload docs, FAQs, and past resolutions.
+
+<Callout kind="tip">
+  Start with 100+ tickets for optimal learning. Smaller datasets work but improve slower.
+</Callout>
+
+## Multilingual Processing
+
+Helply detects language automatically and responds natively. You support global customers without translators.
+
+<Tabs>
+  <Tab title="English Query" icon="globe">
+    **Input:** "My account is locked."
+    
+    **Output:** "We've unlocked your account. Try logging in now."
+  </Tab>
+  <Tab title="Spanish Query" icon="globe">
+    **Input:** "Mi cuenta está bloqueada."
+    
+    **Output:** "Hemos desbloqueado su cuenta. Intente iniciar sesión ahora."
+  </Tab>
+  <Tab title="French Query" icon="globe">
+    **Input:** "Mon compte est verrouillé."
+    
+    **Output:** "Nous avons déverrouillé votre compte. Essayez de vous connecter maintenant."
+  </Tab>
+</Tabs>
+
+## 24/7 Availability and Scaling
+
+Helply runs on distributed cloud infrastructure. You experience zero downtime and auto-scaling during peaks.
+
+Integrate via API for custom workflows.
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  const { Helply } = require('helply-sdk');
+  
+  const client = new Helply({ apiKey: process.env.HELP_API_KEY });
+  const response = await client.tickets.resolve('TICKET456');
+  console.log(response.status); // 'resolved'
+  ```
+  ```python
+  from helply import Helply
+  
+  client = Helply(api_key=os.getenv('HELP_API_KEY'))
+  response = client.tickets.resolve('TICKET456')
+  print(response.status)  # 'resolved'
+  ```
+</CodeGroup>
+
+<ExpandableGroup>
+  <Expandable title="Scaling Limits" default-open="false">
+    Helply handles `<1ms` latency up to `>10k` tickets per hour. Contact support for enterprise tiers.
+  </Expandable>
+</ExpandableGroup>
+
+These concepts form the backbone of Helply. Configure your agents and knowledge base to see immediate efficiency gains.
